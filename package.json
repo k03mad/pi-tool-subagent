@@ -1,0 +1,58 @@
+{
+  "name": "@k03mad/pi-tool-subagent",
+  "version": "0.1.0",
+  "description": "Delegate work to independent Pi sessions, follow live progress and resume subagents in the background",
+  "keywords": [
+    "background",
+    "pi-extension",
+    "pi-package",
+    "subagents"
+  ],
+  "license": "MIT",
+  "maintainers": [
+    "Kirill Molchanov <k03.mad@gmail.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/k03mad/pi-tool-subagent.git"
+  },
+  "files": [
+    "app",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "lint": "oxlint && oxfmt -c node_modules/@k03mad/oxlint-config/.oxfmtrc.json --check && tsc",
+    "test": "node --config-file --test",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.12.0",
+    "@earendil-works/pi-tui": "1.12.0",
+    "@k03mad/oxlint-config": "0.17.1",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "26.6.12",
+    "husky": "9.1.7",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "typebox": "1.4.12",
+    "typescript": "7.1.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "pi": {
+    "extensions": [
+      "./app/index.ts"
+    ],
+    "image": "https://raw.githubusercontent.com/k03mad/pi-tool-subagent/master/screenshot.svg"
+  }
+}
